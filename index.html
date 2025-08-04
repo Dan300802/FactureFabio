@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionnaire de Factures - Eau & Électricité</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-file-invoice"></i> Gestionnaire de Factures</h1>
+            <p>Gestion des factures d'eau et d'électricité par chambre</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Formulaire de saisie -->
+            <div class="form-section">
+                <h2><i class="fas fa-plus-circle"></i> Nouvelle Facture</h2>
+                <form id="factureForm">
+                    <div class="form-group">
+                        <label for="numeroChambre">Numéro de Chambre:</label>
+                        <input type="text" id="numeroChambre" required placeholder="Ex: 101">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ancienReleveEau">Ancien Relevé Eau:</label>
+                            <input type="number" id="ancienReleveEau" required min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="nouveauReleveEau">Nouveau Relevé Eau:</label>
+                            <input type="number" id="nouveauReleveEau" required min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ancienReleveElec">Ancien Relevé Électricité:</label>
+                            <input type="number" id="ancienReleveElec" required min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="nouveauReleveElec">Nouveau Relevé Électricité:</label>
+                            <input type="number" id="nouveauReleveElec" required min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nomLocataire">Nom du Locataire:</label>
+                        <input type="text" id="nomLocataire" required placeholder="Nom complet">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateFacture">Date de Facturation:</label>
+                        <input type="date" id="dateFacture" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-calculator"></i> Calculer Facture
+                    </button>
+                </form>
+            </div>
+
+            <!-- Résultats du calcul -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2><i class="fas fa-calculator"></i> Résultats du Calcul</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Consommation Eau</h3>
+                        <div class="result-item">
+                            <span>Différence:</span>
+                            <span id="diffEau">0</span> m³
+                        </div>
+                        <div class="result-item">
+                            <span>Montant:</span>
+                            <span id="montantEau">0</span> FCFA
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Consommation Électricité</h3>
+                        <div class="result-item">
+                            <span>Différence:</span>
+                            <span id="diffElec">0</span> kWh
+                        </div>
+                        <div class="result-item">
+                            <span>Montant:</span>
+                            <span id="montantElec">0</span> FCFA
+                        </div>
+                    </div>
+
+                    <div class="result-card total">
+                        <h3>Total Facture</h3>
+                        <div class="result-item">
+                            <span>Montant Total:</span>
+                            <span id="montantTotal">0</span> FCFA
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-success" id="saveFacture">
+                        <i class="fas fa-save"></i> Enregistrer Facture
+                    </button>
+                    <button class="btn btn-info" id="generatePDF">
+                        <i class="fas fa-file-pdf"></i> Générer PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Liste des factures -->
+            <div class="factures-section">
+                <h2><i class="fas fa-list"></i> Factures Enregistrées</h2>
+                <div class="controls">
+                    <button class="btn btn-warning" id="exportAllPDF">
+                        <i class="fas fa-download"></i> Exporter Toutes les Factures
+                    </button>
+                    <button class="btn btn-danger" id="clearAll">
+                        <i class="fas fa-trash"></i> Effacer Tout
+                    </button>
+                </div>
+                <div id="facturesList" class="factures-list">
+                    <!-- Les factures seront affichées ici -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
